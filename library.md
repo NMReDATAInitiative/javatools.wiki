@@ -17,7 +17,6 @@ The NmreData object then contains an IAtomContainer (CDK) object and a list of S
 For writing an NMReDATA file, you need to build an appropriate NmreData object and write this out. Some example operations for building the object follow here:
 
         NmreData data=new NmreData();
-
         String solvent="CDCl3";
         data.setSolvent(solvent);
         double freq=150;
