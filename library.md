@@ -9,8 +9,7 @@ NmreData data = reader.read();`
 
 The NmreData object then contains an IAtomContainer (CDK) object and a list of Spectrum (jcamp-dx) objects. Usage of those objects is demonstrated by this code from the javatools test package:
 
-`
-        Assert.assertEquals(7, data.getMolecule().getAtomCount());
+`        Assert.assertEquals(7, data.getMolecule().getAtomCount());
 
         Assert.assertEquals(7, data.getMolecule().getBondCount());
 
