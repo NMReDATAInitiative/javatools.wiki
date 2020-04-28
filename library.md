@@ -8,15 +8,10 @@ The reader/writer uses the classes from the [jcamp dx](https://sourceforge.net/p
 The NmreData object then contains an IAtomContainer (CDK) object and a list of Spectrum (jcamp-dx) objects. Usage of those objects is demonstrated by this code from the javatools test package:
 
         Assert.assertEquals(7, data.getMolecule().getAtomCount());
-
         Assert.assertEquals(7, data.getMolecule().getBondCount());
-
         Assert.assertEquals(6, data.getSpectra().size());
-
         Assert.assertEquals(3, ((NMRSpectrum)data.getSpectra().get(0)).getPeakTable().length);
-
         Assert.assertEquals(3, ((AtomReference)((NMRSpectrum)data.getSpectra().get(0)).getAssignments()[2].getTargets()[0]).getAtomNumber());
-
         Assert.assertEquals(5, ((AtomReference)((NMRSpectrum)data.getSpectra().get(0)).getAssignments()[2].getTargets()[1]).getAtomNumber());
 
 For writing an NMReDATA file, you need to build an appropriate NmreData object and write this out. Some example operations for building the object follow here:
@@ -24,30 +19,19 @@ For writing an NMReDATA file, you need to build an appropriate NmreData object a
         NmreData data=new NmreData();
 
         String solvent="CDCl3";
-
         data.setSolvent(solvent);
-
         double freq=150;
-
         IAtomContainer mol=<your structure>;
-
         IOrderedDataArray1D x = new OrderedArrayData(new double[]{20,30}, xUnit);//Those are the shift positions
-
      	IDataArray1D y = new ArrayData(new double[]{.5,1}, yUnit);//Those are the intensities of the peaks
-
         NMRSpectrum nmrspectrumc = new NMRSpectrum(x, y, "13C", freq, reference, false, JCAMPReader.RELAXED);
-
         nmrspectrumc.setPeakTable(peaks1d);
-
-       	Assignment[] assignmentslocal=new Assignment[2];//These are the assignments, one for each peak
-
+      	Assignment[] assignmentslocal=new Assignment[2];//These are the assignments, one for each peak
         assignmentslocal[0]=new Assignment(new Pattern(20, Multiplicity.UNKNOWN), new IAssignmentTarget[]{new AtomReference(null, 0)});//The pattern gives the x position the assignment is for, the 0 is the atom number in the IAtomContainer object the peak is assigned to
-
         assignmentslocal[1]=new Assignment(new Pattern(30, Multiplicity.UNKNOWN), new IAssignmentTarget[]{new AtomReference(null, 1)});//The pattern gives the x position the assignment is for, the 1 is the atom number in the IAtomContainer object the peak is assigned to
-
         nmrspectrumc.setAssignments(assignmentslocal);
-
         data.addSpectrum(nmrspectrumc);`
+
 The NmreData object can then be written like this:
 
     PrintWriter out=<whatever desired>
