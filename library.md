@@ -22,10 +22,10 @@ For writing an NMReDATA file, you need to build an appropriate NmreData object a
         double freq=150;
         IAtomContainer mol=<your structure>;
         IOrderedDataArray1D x = new OrderedArrayData(new double[]{20,30}, xUnit);//Those are the shift positions
-     	IDataArray1D y = new ArrayData(new double[]{.5,1}, yUnit);//Those are the intensities of the peaks
+        IDataArray1D y = new ArrayData(new double[]{.5,1}, yUnit);//Those are the intensities of the peaks
         NMRSpectrum nmrspectrumc = new NMRSpectrum(x, y, "13C", freq, reference, false, JCAMPReader.RELAXED);
         nmrspectrumc.setPeakTable(peaks1d);
-      	Assignment[] assignmentslocal=new Assignment[2];//These are the assignments, one for each peak
+        Assignment[] assignmentslocal=new Assignment[2];//These are the assignments, one for each peak
         assignmentslocal[0]=new Assignment(new Pattern(20, Multiplicity.UNKNOWN), new IAssignmentTarget[]{new AtomReference(null, 0)});//The pattern gives the x position the assignment is for, the 0 is the atom number in the IAtomContainer object the peak is assigned to
         assignmentslocal[1]=new Assignment(new Pattern(30, Multiplicity.UNKNOWN), new IAssignmentTarget[]{new AtomReference(null, 1)});//The pattern gives the x position the assignment is for, the 1 is the atom number in the IAtomContainer object the peak is assigned to
         nmrspectrumc.setAssignments(assignmentslocal);
