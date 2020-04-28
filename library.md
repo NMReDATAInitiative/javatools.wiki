@@ -2,14 +2,12 @@ The javatools parser and writer can be used as libraries in other Java programs 
 
 The reader/writer uses the classes from the [jcamp dx](https://sourceforge.net/projects/jcamp-dx/) project and the [Chemistry Development Kit](https://github.com/cdk) as an object model, so NMReDATA files are read into those classes and written from them. For reading an NMReDATA file, example code is this:
 
-`
-NmredataReader reader = new NmredataReader(new FileInputStream(args[0]));
-
-NmreData data = reader.read();`
+    NmredataReader reader = new NmredataReader(new FileInputStream(args[0]));
+    NmreData data = reader.read();
 
 The NmreData object then contains an IAtomContainer (CDK) object and a list of Spectrum (jcamp-dx) objects. Usage of those objects is demonstrated by this code from the javatools test package:
 
-`        Assert.assertEquals(7, data.getMolecule().getAtomCount());
+        Assert.assertEquals(7, data.getMolecule().getAtomCount());
 
         Assert.assertEquals(7, data.getMolecule().getBondCount());
 
@@ -19,11 +17,10 @@ The NmreData object then contains an IAtomContainer (CDK) object and a list of S
 
         Assert.assertEquals(3, ((AtomReference)((NMRSpectrum)data.getSpectra().get(0)).getAssignments()[2].getTargets()[0]).getAtomNumber());
 
-        Assert.assertEquals(5, ((AtomReference)((NMRSpectrum)data.getSpectra().get(0)).getAssignments()[2].getTargets()[1]).getAtomNumber());`
+        Assert.assertEquals(5, ((AtomReference)((NMRSpectrum)data.getSpectra().get(0)).getAssignments()[2].getTargets()[1]).getAtomNumber());
 
 For writing an NMReDATA file, you need to build an appropriate NmreData object and write this out. Some example operations for building the object follow here:
 
-`
         NmreData data=new NmreData();
 
         String solvent="CDCl3";
@@ -51,12 +48,11 @@ For writing an NMReDATA file, you need to build an appropriate NmreData object a
         nmrspectrumc.setAssignments(assignmentslocal);
 
         data.addSpectrum(nmrspectrumc);`
-
 The NmreData object can then be written like this:
 
-`PrintWriter out=<whatever desired>
-NmredataWriter writer=new NmredataWriter(out);
-writer.write(data, NmredataVersion.ONEPOINTONE);
-writer.close();`
+    PrintWriter out=<whatever desired>
+    NmredataWriter writer=new NmredataWriter(out);
+    writer.write(data, NmredataVersion.ONEPOINTONE);
+    writer.close();
 
 Notice that you can write to version 1.0 or 1.1, whereas when reading the file, the version comes from the files (and can be checked using getVersion() of NmreData).
