@@ -1,4 +1,4 @@
-The javatools parser and writer can be used as libraries in other Java programs to read or write NMReDATA files. The relevant classes are in the folder src/lib within the repository. In releases, there is a "library" release, which gives the code as a zip file, containing nmredata.jar and some other jars needed to run the code.
+The javatools parser and writer can be used as libraries in other Java programs to read or write NMReDATA files. The relevant classes are in the folder src/lib within the repository. A compiles version can be [downloaded here](http://nmr-sdbtest.nmr.uni-koeln.de/javatools.jar) (this will go into github if ready). Some other jars needed to run the code, they can be found in the lib directory of the repository (I should mavenize this, I guess).
 
 The reader/writer uses the classes from the [jcamp dx](https://sourceforge.net/projects/jcamp-dx/) project and the [Chemistry Development Kit](https://github.com/cdk) as an object model, so NMReDATA files are read into those classes and written from them. For reading an NMReDATA file, example code is this:
 
