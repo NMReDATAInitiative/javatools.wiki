@@ -10,3 +10,6 @@ Reading a file in the viewer also checks the format of the file. If the file has
 
     java -cp nmredata-editor.jar de.unikoeln.chemie.nmr.ui.cl.CheckFormat example.nmredata.sdf
 
+The class takes the file name as a parameter.
+
+If you have checked out the source code in Eclipse, right-click on the the CheckFormat class and choose Run as->Java Application. This will say "Please provide a file" name in the console window. Then go to Run->Run Configurations... in the menu. Choose "CheckFormat" under "Java Applications", go to the "Arguments" tab and enter a file name with a path (e. g. /home/user/workspace/nmredata/src/test/testdata/example.sd). Click the "Run" button. You should now get the analysis of the file.
