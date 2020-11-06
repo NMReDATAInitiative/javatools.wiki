@@ -1,4 +1,4 @@
-The project contains a graphical viewer (which might be extended to become an editor). The main class is `de.unikoeln.chemie.nmr.ui.gui.NMReDATAeditor`. A jar file can be downloaded from [here](http://nmr-sdbtest.nmr.uni-koeln.de/nmredata-editor.jar (this will change to github once ready).
+The project contains a graphical viewer (which might be extended to become an editor). The main class is `de.unikoeln.chemie.nmr.ui.gui.NMReDATAeditor`. A jar file can be downloaded from the [latest release](https://github.com/NMReDATAInitiative/javatools/releases).
 
 If you have Java installed, it should be possible to double click the nmredata-editor.jar file to run the editor. Alternatively, it can be run from the command line using the command `java -jar nmredata-editor.jar`.
 
