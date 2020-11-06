@@ -1,4 +1,4 @@
-The javatools parser and writer can be used as libraries in other Java programs to read or write NMReDATA files. The relevant classes are in the lib subproject within the repository. A compiled version can be [downloaded here](http://nmr-sdbtest.nmr.uni-koeln.de/javatools.jar) (this will go into github if ready). The lib subproject is using maven, dependencies are defined in the pom.xml. Note that the JCampParser.jar is part of the project since it has changes compared to the versions available in maven repositories. You should use maven to build the project and either use maven to include it into your project or use the jar file created.
+The javatools parser and writer can be used as libraries in other Java programs to read or write NMReDATA files. The relevant classes are in the lib subproject within the repository. A compiled version can be downloaded from the [latest release](https://github.com/NMReDATAInitiative/javatools/releases)[downloaded here]. The lib subproject is using maven, dependencies are defined in the pom.xml. Note that the JCampParser.jar is part of the project since it has changes compared to the versions available in maven repositories. You should use maven to build the project and either use maven to include it into your project or use the jar file created.
 
 The reader/writer uses the classes from the [jcamp dx](https://sourceforge.net/projects/jcamp-dx/) project and the [Chemistry Development Kit](https://github.com/cdk) as an object model, so NMReDATA files are read into those classes and written from them. For reading an NMReDATA file, example code is this:
 
@@ -38,4 +38,4 @@ The NmreData object can then be written like this:
     writer.write(data, NmredataVersion.ONEPOINTONE);
     writer.close();
 
-Notice that you can write to version 1.0 or 1.1, whereas when reading the file, the version comes from the files (and can be checked using getVersion() of NmreData).
+Notice that you can write to version 1.0, 1.1, or 2.0, whereas when reading the file, the version comes from the files (and can be checked using getVersion() of NmreData).
